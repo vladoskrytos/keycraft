@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030405">
+  <title>LUNACY PRIME 87 — интерактивная 3D-презентация · KEYCRAFT</title>
+  <meta name="description" content="Интерактивная 3D-презентация LUNACY PRIME 87. Конструкция, звук, RGB и две версии клавиатуры. Независимый концепт KEYCRAFT.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="LUNACY PRIME 87 — интерактивная 3D-презентация · KEYCRAFT">
+  <meta property="og:description" content="Интерактивная 3D-презентация LUNACY PRIME 87. Конструкция, звук, RGB и две версии клавиатуры. Независимый концепт KEYCRAFT.">
+  <meta property="og:image" content="https://vladoskrytos.github.io/keycraft/preview.jpg">
+  <meta property="og:url" content="https://vladoskrytos.github.io/keycraft/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Чёрная OBSIDIAN и белая PURE в студии KEYCRAFT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23090b10'/%3E%3Cpath d='M18 13v38m31-38L29 32l20 19' fill='none' stroke='%23f8fafc' stroke-width='7'/%3E%3C/svg%3E">
+  <style>body{background:#030405}main{visibility:hidden}</style>
+  <script type="module" crossorigin src="./assets/index-CohdaKSE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-1E-yyE2d.css">
+</head>
+<body>
+<style>
+ #boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;background:#06080c;color:#f5f7fb;text-align:center;padding:24px;font:500 14px/1.5 "Segoe UI",sans-serif;transition:opacity .32s ease,visibility .32s}
+ #boot strong{font:600 clamp(28px,4vw,60px)/1 Arial,sans-serif;letter-spacing:-.06em}
+ #boot span{color:#c3ccda;margin:22px auto 0;max-width:36em}
+ #boot i{margin:22px auto 0;width:135px;height:2px;background:linear-gradient(90deg,#283241 25%,#e0eaff 50%,#283241 75%) 0 0/250% 100%;animation:waiting 1.65s ease-in-out infinite alternate}
+ #boot a{color:inherit;margin:18px auto;padding:10px 24px;border:1px solid #87909b;border-radius:32px;text-decoration:none}
+ #boot[data-state=ready]{opacity:0;visibility:hidden;pointer-events:none}
+ #boot:not([data-state=loading]) i{display:none}
+ @keyframes waiting{to{background-position:100% 0}}
+ @media(prefers-reduced-motion:reduce){#boot{transition:none}#boot i{animation:none}}
+</style>
+<div id="boot" role="status" data-state="loading">
+  <strong>KEYCRAFT</strong>
+  <span>Подготовка 3D-сцены…</span><i></i>
+  <a hidden href="">Повторить загрузку</a>
+  <noscript>Включите JavaScript для просмотра презентации.</noscript>
+</div>
+<script>
+  (()=>{
+    const el=document.getElementById('boot')
+    const retry=el.querySelector('a')
+    retry.href=location.href
+    retry.onclick=event=>{event.preventDefault();location.reload()}
+    let timer
+    function status(state, message){
+      clearTimeout(timer)
+      el.dataset.state=state
+      el.querySelector('span').textContent=message
+      retry.hidden=state!=='failed'
+      if(state==='failed'){
+        const main=document.querySelector('main')
+        if(main)main.inert=true
+        retry.focus()
+      }
+      if(state==='loading') timer=setTimeout(()=>status('failed','Загрузка затянулась. Проверьте соединение и поддержку WebGL 2.'),20000)
+    }
+    status('loading','Подготовка 3D-сцены…')
+    addEventListener('keycraft:loading',()=>status('loading','Восстанавливаем графику…'))
+    const missingStyles=()=>!getComputedStyle(document.documentElement).getPropertyValue('--keycraft-ui').trim()
+    addEventListener('keycraft:ready',()=>{
+      if(missingStyles()) status('failed','Не удалось загрузить стили. Проверьте соединение.')
+      else status('ready','')
+    })
+    addEventListener('keycraft:failed',()=>status('failed','Не удалось восстановить графику. Обновите страницу.'))
+    addEventListener('error',event=>{
+      if(el.dataset.state!=='loading')return
+      if(event.target instanceof HTMLScriptElement || event.target instanceof HTMLLinkElement)
+        status('failed','Не удалось загрузить ресурсы. Проверьте соединение.')
+      else if(event instanceof ErrorEvent)
+        status('failed','Не удалось запустить 3D-сцену. Проверьте поддержку WebGL 2 и аппаратное ускорение.')
+    },true)
+  })()
+</script>
+  <main>
+    <div id="halo"></div><div id="night6"></div><div id="studio7"><div></div></div><div id="daylight"></div>
+    <canvas id="view" aria-label="Интерактивная 3D-модель LUNACY PRIME 87"></canvas>
+    <div id="shade"></div>
+    <header>
+      <svg viewBox="0 0 116 28" aria-label="LUNACY" role="img">
+        <path d="M2 3v18l4 4 M20 3v19l4 3 4-3V3 M43 25V6l4-3 4 3v19 M66 25V6l4-3 4 3v19 M66 19h4 M106 3v11l4 3 4-3 M114 3v18l-5 4" fill="none" stroke="currentColor" stroke-width="3.3"/>
+        <path d="M96 0Q78 14 96 28Q87 14 96 0" fill="currentColor"/>
+      </svg>
+      <div class="audio">
+        <button id="sound" aria-label="Звук" aria-pressed="false">
+          <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M1 9v4 M5 6v10 M9 2v18 M13 7v8 M17 4v14 M21 8v6 M25 10v2"/>
+          </svg>
+          <span>SOUND <b>OFF</b></span>
+        </button>
+        <input id="volume" type="range" min="0" max="100" value="65" aria-label="Громкость">
+      </div>
+      <button id="aboutProject" aria-haspopup="dialog" aria-controls="rights">Неофициальный проект ⓘ</button>
+    </header>
+    <section id="reveal">
+      <div class="spec">MAGNETIC KEYBOARD <i></i> 8000 HZ</div>
+      <h1 aria-label="LUNACY PRIME 87">
+        <svg viewBox="0 0 925 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <path d="M0 0H107Q134 0 134 26V43Q134 69 107 69H27V100H0ZM27 22V47H99Q107 47 107 39V30Q107 22 99 22Z"/>
+          <path transform="translate(149)" d="M0 0H107Q134 0 134 26V42Q134 64 112 67L139 100H105L80 69H27V100H0ZM27 22V47H99Q107 47 107 39V30Q107 22 99 22Z"/>
+          <path d="M305 0H332V100H305Z M354 0H395L440 69L485 0H525V100H498V29L452 100H427L381 29V100H354Z M547 0H668V22H574V39H662V60H574V78H668V100H547Z"/>
+          <path transform="translate(722)" d="M0 23Q0 0 24 0H67Q91 0 91 23V32Q91 44 81 49Q93 53 93 66V77Q93 100 69 100H22Q-2 100 -2 77V66Q-2 53 10 49Q0 44 0 32ZM24 28V34Q24 40 31 40H60Q67 40 67 34V28Q67 21 60 21H31Q24 21 24 28ZM23 66V72Q23 79 30 79H61Q68 79 68 72V66Q68 60 61 60H30Q23 60 23 66Z"/>
+          <path d="M829 0H925V19L871 100H840L893 23H829Z"/>
+        </svg>
+      </h1>
+      <p>Удовольствие в превосходстве.</p>
+    </section>
+    <section class="detail">
+      <small>PRECISION ENGINEERED</small><h2>Цельный<br>металл.</h2>
+      <p>368 × 140 × 49 мм.<br>1990 граммов точности.</p>
+    </section>
+    <section class="detail">
+      <small>CSA PROFILE</small><h2>Doubleshot<br>PBT.</h2>
+      <p>Каждая деталь имеет значение.</p>
+    </section>
+    <section class="detail">
+      <h2>Контроль<br>в каждой<br>детали.</h2>
+    </section>
+    <section class="detail">
+      <h2>Всё начинается<br>с магнита.</h2>
+      <p>G3MS Magnetite Ice.</p>
+    </section>
+    <article id="inside" class="detail engineering">
+      <small>G3MS MAGNETITE ICE</small>
+      <h2>Магнит вместо<br>контакта.</h2>
+      <p>Точность без механического контакта.</p>
+    </article>
+    <div id="parts" aria-hidden="true"></div>
+    <article id="hall" class="detail engineering">
+      <small>HALL EFFECT</small>
+      <h2>Точность, которую<br>можно почувствовать.</h2>
+      <p>Магнит движется вместе со штоком. Датчик Холла улавливает изменение магнитного поля.</p>
+      <dl>
+        <div><dt>8000 Гц</dt><dd>Частота опроса</dd></div>
+        <div><dt>128000 Гц</dt><dd>Частота сканирования</dd></div>
+        <div><dt>0,1 мс</dt><dd>Заявленное время отклика</dd></div>
+      </dl>
+    </article>
+    <aside id="lab">
+      <label for="depth">ACTUATION POINT <output id="point">35%</output></label>
+      <input id="depth" type="range" min="5" max="95" step="1" value="35" aria-describedby="hint">
+      <div class="presets"><button id="early">Раннее</button><button id="late">Позднее</button></div>
+      <p id="hint">Условная шкала. Настройки клавиатуры не меняются.</p>
+      <button id="press"><kbd>Esc</kbd> Нажмите и удерживайте</button>
+    </aside>
+    <div id="travel">
+      <div>KEY TRAVEL <output id="travelValue">0%</output></div>
+      <div class="gauge"><i></i><b></b></div>
+      <strong id="registered" role="status">READY</strong>
+    </div>
+    <div id="features">
+      <p><svg viewBox="0 0 46 28"><path d="M1 3L12 24L20 9L29 21L44 2"/><circle cx="12" cy="24" r="2"/><circle cx="20" cy="9" r="2"/></svg><b>Rapid Trigger</b>Срабатывание и сброс зависят от движения клавиши.</p>
+      <p><svg viewBox="0 0 46 28"><rect x="1" y="5" width="19" height="19" rx="4"/><rect x="25" y="5" width="19" height="19" rx="4"/><path d="M13 11l-4 4 4 4M32 11l4 4-4 4"/></svg><b>Snap Tap</b>При конфликте направлений приоритет у последней нажатой клавиши.</p>
+    </div>
+    <div id="concept">Концептуальная визуализация</div>
+    <div id="pure">PURE ENGINEERING.</div>
+    <div id="engineering">
+      <div id="veil"></div><div id="rim4"></div>
+      <article id="intro4"><small>04 / INTERNAL ARCHITECTURE</small><h2>PURE<br>ENGINEERING.</h2><p>Precision in every layer.</p></article>
+      <div id="stack"></div>
+      <div id="twill"><article><h2>CARBON<br>STRUCTURE</h2><p>Engineered for precision.</p></article><i id="leader"></i></div>
+      <article id="core"><h2>INTELLIGENT<br>CORE</h2>
+      <dl><div><dt>8000 Hz</dt><dd>Polling Rate</dd></div><div><dt>128000 Hz</dt><dd>Scanning Rate</dd></div><div><dt>0.1 ms</dt><dd>Claimed Response Time</dd></div></dl></article>
+      <article id="acoustic"><h2>FIVE-LAYER<br>DAMPENING</h2><p>Designed to refine every keystroke.</p>
+      <small>Illustrative attenuation · Not measured</small></article>
+      <div id="waves"></div>
+      <div id="closing">EVERY LAYER.<br>EVERY DETAIL.</div>
+      <div id="caveat">Conceptual engineering visualization</div>
+    </div>
+    <div id="feel">
+      <article id="feelIntro"><h2>FEEL<br>EVERY KEY.</h2><p>Precision you can feel.</p></article>
+      <article id="testKeys">
+        <h3>YOUR KEYBOARD IS THE CONTROLLER.</h3>
+        <div id="closeup" role="group" aria-label="Область приближения"><button aria-pressed="false">Левая часть</button><button aria-pressed="true">Целиком</button><button aria-pressed="false">Правая часть</button></div>
+        <div id="chord">Нажимайте клавиши на экране или на клавиатуре</div>
+      </article>
+      <article id="signature">
+        <h2>SOUND <br>SIGNATURE</h2><p>Every keystroke has a character.</p>
+        <svg id="audioTrace" viewBox="0 0 360 70" role="img" aria-label="Волна аудиосэмпла">
+          <path d="M0 35H360" stroke="#adbac8"/><path id="samples"/><path id="cursor5" d="M0 2V68"/>
+        </svg>
+        <div id="samples5"><button data-code="KeyA">A</button><button data-code="Space">Space</button><button data-code="Enter">Enter</button><button data-code="Backspace">Backspace</button><button data-code="ShiftLeft">Shift</button></div>
+        <div class="disclosure"><button id="listen">Включить звук</button><span>Из видео · подбор по слуху</span></div>
+      </article>
+      <article id="sensitivity">
+        <h2>ACTUATION <br>CONTROL</h2>
+        <label for="trigger5">Точка срабатывания <output id="threshold5"></output></label>
+        <input type="range" min="5" max="95" value="35" id="trigger5">
+        <label for="stroke5">Ход штока <output id="percent5"></output></label>
+        <div id="track5"><input type="range" min="0" max="100" value="0" id="stroke5"><i></i></div>
+        <div class="disclosure"><button id="hold5">Удерживайте Esc</button><b id="active5" role="status">READY</b></div>
+        <small>Программная симуляция · Условная шкала</small>
+      </article>
+      <article id="rapid">
+        <div id="compare5">
+          <div class="trace"><h3>STANDARD INPUT</h3><span>Фиксированный порог</span><svg viewBox="0 0 300 108"></svg><b></b></div>
+          <div class="trace"><h3>RAPID TRIGGER</h3><span>Сброс при движении вверх</span><svg viewBox="0 0 300 108"></svg><b></b></div>
+        </div>
+        <div id="transport"><button id="run5">Запуск</button><input id="seek5" type="range" min="0" max="400" value="200" aria-label="Ход демонстрации"><output id="position5"></output></div>
+        <div id="snap"><h3>SNAP TAP</h3><button data-key="KeyA" aria-pressed="false">A</button><button data-key="KeyD" aria-pressed="false">D</button><output id="direction5" aria-live="polite">—</output><span>Приоритет у последней нажатой клавиши.<br>Повторный клик отпускает клавишу.</span></div>
+        <small>Программная симуляция</small>
+      </article>
+      <article id="total"><h2>EVERY INPUT.<br>UNDER YOUR CONTROL.</h2></article>
+    </div>
+    <div id="lights6">
+      <article id="wake6" class="headline6">
+        <h2>LIGHT IS NOT DECORATION.</h2><p>IT IS PART OF THE ARCHITECTURE.</p>
+      </article>
+      <article id="detail6">
+        <small id="index6"></small>
+        <h2 id="feature6"></h2>
+        <p id="caption6"></p>
+        <span>Концептуальная реконструкция</span>
+      </article>
+      <article id="ambient6" class="headline6"><h2>AMBIENT GLOW</h2><p>КОНТУРНАЯ ПОДСВЕТКА КОРПУСА</p></article>
+      <article id="lightControl" inert>
+        <div class="title6"><h2>LIGHT CONTROL</h2><output id="current6"></output></div>
+        <div id="modes6" role="group" aria-label="Режим подсветки">
+          <button data-mode="Static"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10H21"/></svg>Static</button>
+          <button data-mode="Breathing"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H6L9 4L13 16L16 10H22"/></svg>Breathing</button>
+          <button data-mode="Wave"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 10Q6 0 12 10T23 10"/></svg>Wave</button>
+          <button data-mode="Reactive"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5A6 6 0 1 0 16 5M12 2V9M5 2A10 10 0 0 0 4 17M19 2A10 10 0 0 1 20 17"/></svg>Reactive</button>
+          <button data-mode="Spectrum"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V13M7.5 4V16M12 2V18M16.5 6V14M21 8V12"/></svg>Spectrum</button>
+          <button data-mode="Off"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4A8 8 0 1 0 17 4M12 1V9"/></svg>Off</button>
+        </div>
+        <div class="color6">
+          <label for="picker6">Цвет</label>
+          <div id="palette6"></div>
+          <label class="picker6"><input id="picker6" type="color" value="#59ceff" aria-label="Выбрать цвет"></label>
+        </div>
+        <label class="range6">Яркость<input id="power6" type="range" min="0" max="100" value="86"><output id="watts6"></output></label>
+        <label class="range6">Скорость<input id="rate6" type="range" min="25" max="250" step="5" value="100"><output id="speed6"></output></label>
+        <div id="zones6"><label><input id="keys6" type="checkbox" checked>Клавиши</label><label><input id="rail6" type="checkbox" checked>Контур</label></div>
+        <div id="hint6">Нажимайте клавиши <button id="listen6">Включить звук</button></div>
+        <small>Интерактивная веб-демонстрация · KEYCRAFT</small>
+      </article>
+      <article id="end6" class="headline6"><h2>ONE ENGINEERING.<br>TWO PERSONALITIES.</h2></article>
+    </div>
+    <div id="editions7">
+      <article id="obs7"><h2>OBSIDIAN.</h2><p>DEPTH. POWER. PRECISION.</p></article>
+      <article id="pure7"><h2>PURE.</h2><p>CLARITY. BALANCE. PRECISION.</p></article>
+      <article id="choose7" inert>
+        <h2>CHOOSE YOUR PERSONALITY.</h2>
+        <div id="orbit7" tabindex="0" role="group" aria-label="Обзор модели. Стрелки для вращения, плюс и минус для масштаба, 0 для сброса"></div>
+        <div id="choices7">
+          <div class="finishes7" role="group" aria-label="Отделка">
+            <button id="black7" aria-pressed="false"><i></i>OBSIDIAN</button>
+            <button id="white7" aria-pressed="true"><i></i>PURE</button>
+          </div>
+          <label>RGB <select id="rgb7" aria-label="Режим RGB"><option>Static</option><option>Breathing</option><option>Wave</option><option>Reactive</option><option>Spectrum</option><option>Off</option></select></label>
+          <button id="reset7" aria-label="Сбросить ракурс" title="Сбросить ракурс">↺</button>
+          <div class="steps7"><button id="prev7" aria-label="Назад к PURE" title="Назад к PURE">↑</button><button id="next7">Финал ↓</button></div>
+        </div>
+        <small>Нажмите клавишу · Потяните для вращения · Колесо или щипок для зума</small>
+      </article>
+      <article id="portrait7"><h2>LUNACY PRIME 87.</h2><p>ENGINEERED FOR PRECISION.</p><small>KEYCRAFT &nbsp; / &nbsp; Независимый концепт</small></article>
+    </div>
+    <footer>
+      <div class="chapter">
+        <span id="number">01</span><div class="track"><div id="progress"></div></div><span class="end">34</span>
+        <span id="chapter">THE REVEAL</span>
+      </div>
+      <button id="explore" aria-label="Перейти к следующей сцене">
+        <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 1V22M1 15L8 22L15 15"/></svg>
+        <span>SCROLL TO EXPLORE</span>
+      </button>
+      <div class="edition"><i></i><span id="finishName">OBSIDIAN EDITION</span></div>
+    </footer>
+  </main>
+<style>
+  header #aboutProject {
+    position:absolute; left:0; top:calc(50% + clamp(9px,1.1vw,22px));
+    padding:4px 0; height:auto; min-height:24px; outline-offset:0; pointer-events:auto; background:none; border:none;
+    color:inherit; font:500 clamp(11px,.82vw,15px)/1.3 "Segoe UI",sans-serif;
+    letter-spacing:.025em; cursor:pointer; text-transform:none;
+  }
+  #aboutProject:hover { text-decoration:underline; text-underline-offset:3px }
+  #rights { width:min(440px,90vw); max-height:85dvh; margin:auto; padding:clamp(22px,4vw,36px);
+    border:1px solid #ffffff26; border-radius:18px; color:#f5f6fa; background:#14161b;
+    font:400 15px/1.5 "Segoe UI",sans-serif; letter-spacing:normal; overscroll-behavior:contain }
+  #rights::backdrop { background:#03050abf }
+  #rights h2 { font:600 24px/1.1 "Segoe UI",sans-serif; margin:0 0 20px; letter-spacing:-.03em }
+  #rights p { font:inherit; margin:12px 0; color:#d5dae2; letter-spacing:normal }
+  #rights button { background:#f3f5fa; color:#15171a; border:none; border-radius:24px;
+    padding:10px 24px; font:600 14px "Segoe UI",sans-serif; cursor:pointer; margin-top:10px }
+  html:has(#rights[open]) { overflow:hidden }
+</style>
+<dialog id="rights" aria-labelledby="rightsTitle" lang="ru">
+  <h2 id="rightsTitle">О проекте KEYCRAFT</h2>
+  <p>KEYCRAFT — независимая 3D-презентация клавиатуры LUNACY PRIME 87. Это не официальный сайт или продукт производителя. Автор проекта не связан с производителем и не выступает от его имени.</p>
+  <p>Автор KEYCRAFT создал эту визуализацию и не претендует на авторство дизайна самой клавиатуры. Права на дизайн устройства, названия, логотипы и товарные знаки принадлежат их правообладателям.</p>
+  <p>Внутреннее устройство, подсветка и работа переключателей показаны условно. Звуки приведены для иллюстрации и могут отличаться от звучания реальной клавиатуры.</p>
+  <form method="dialog"><button autofocus>Закрыть</button></form>
+</dialog>
+<script>
+  (()=>{
+    const dialog=document.getElementById('rights')
+    const button=document.getElementById('aboutProject')
+    button.onclick=()=>dialog.showModal()
+    dialog.onkeydown=event=>event.stopPropagation()
+    dialog.onpointerdown=event=>event.stopPropagation()
+    dialog.onclick=event=>{
+      const box=dialog.getBoundingClientRect()
+      if(event.target===dialog && (event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom)) dialog.close()
+    }
+  })()
+</script>
+</body>
+</html>
+
